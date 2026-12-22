@@ -1,0 +1,27 @@
+:root { --ink: #332d2e; --pink: #f9e9ed; --rose: #c98590; }
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #fff; }
+body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--ink); font-family: SimSun, STSong, "Songti SC", serif; background: #fff; }
+.ocean { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.hero { position: relative; z-index: 1; display: grid; min-height: 100svh; grid-template-rows: minmax(210px, 42vh) auto 1fr; place-items: center; padding: clamp(28px, 5vw, 72px) 24px 30px; isolation: isolate; }
+.cat-window { width: min(79vw, 790px); min-height: 0; overflow: hidden; border: 1px solid rgba(151, 108, 113, .34); box-shadow: 0 9px 22px rgba(121, 86, 91, .10); animation: window-arrive 700ms cubic-bezier(.2,.85,.25,1) both; }
+.cat { display: block; width: 100%; height: auto; transform: translateY(-7%); transform-origin: 50% 80%; animation: cat-climb 900ms 400ms cubic-bezier(.2,.8,.24,1) both, cat-paw 1.45s 1.4s ease-in-out infinite; }
+.welcome { position: relative; width: min(90vw, 800px); margin-top: clamp(-32px, -4vw, -8px); text-align: center; }
+h1 { display: grid; margin: 0; font-family: "Brush Script MT", "Segoe Print", "Marker Felt", cursive; font-size: clamp(3rem, 8vw, 7.4rem); font-weight: 700; letter-spacing: .02em; line-height: .82; text-shadow: 0 3px 0 rgba(255,255,255,.9); animation: title-arrive 620ms 1.05s cubic-bezier(.16,.96,.31,1.25) both, title-sway 3.2s 1.8s ease-in-out infinite; }
+h1 span:last-child { margin-left: 6vw; }
+.tags { position: absolute; inset: -40% -15% -20%; pointer-events: none; }
+.tag { position: absolute; padding: 7px 11px; border: 1px solid rgba(134, 94, 95, .26); border-radius: 999px; color: #785a59; background: rgba(255, 252, 250, .82); box-shadow: 0 5px 12px rgba(130, 88, 91, .08); font-size: clamp(.67rem, 1.3vw, .83rem); letter-spacing: .04em; white-space: nowrap; animation: tag-float var(--speed, 4s) var(--delay, 0s) ease-in-out infinite; }
+.tag-1 { top: 13%; left: 2%; --speed: 4.8s; }.tag-2 { top: 2%; right: 8%; --delay: -1.1s; }.tag-3 { top: 44%; left: -5%; --speed: 5s; }.tag-4 { top: 38%; right: -8%; --delay: -2s; }.tag-5 { top: 69%; left: 7%; --delay: -.7s; }.tag-6 { top: 73%; right: 3%; --speed: 4.5s; }.tag-7 { top: 95%; left: 23%; --delay: -1.6s; }.tag-8 { top: 96%; right: 22%; --speed: 5.1s; }.tag-9 { top: -13%; left: 36%; --delay: -2.5s; }.tag-10 { top: -10%; right: 29%; --speed: 4.3s; }
+.home-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(20px, 4vw, 54px); margin-top: 28px; padding: 0 10px; }
+.home-menu a { position: relative; color: #5a5050; font-family: Georgia, "Times New Roman", serif; font-size: clamp(.78rem, 1.6vw, 1rem); letter-spacing: .07em; text-decoration: none; text-transform: lowercase; transition: color .2s ease; }
+.home-menu a::after { position: absolute; right: 50%; bottom: -7px; left: 50%; height: 1px; content: ""; background: var(--rose); transition: right .2s ease, left .2s ease; }.home-menu a:hover, .home-menu a:focus-visible { color: var(--rose); outline: none; }.home-menu a:hover::after, .home-menu a:focus-visible::after { right: 0; left: 0; }
+.explore { align-self: end; display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; color: #725c5c; font-family: Georgia, "Times New Roman", serif; font-size: .75rem; letter-spacing: .14em; text-decoration: none; text-transform: lowercase; animation: explore-bob 2.4s ease-in-out infinite; }.explore img { width: 44px; height: 34px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(155, 104, 107, .15)); }
+@keyframes window-arrive { from { opacity: 0; transform: scale(.94) translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes cat-climb { from { transform: translateY(26%); } to { transform: translateY(-7%); } }
+@keyframes cat-paw { 0%, 100% { transform: translateY(-7%) rotate(0); } 40% { transform: translateY(-2%) rotate(-.7deg); } 65% { transform: translateY(-8%) rotate(.5deg); } }
+@keyframes title-arrive { from { opacity: 0; transform: scale(.56); } 70% { opacity: 1; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+@keyframes title-sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+@keyframes tag-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+@keyframes explore-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@media (max-width: 640px) { .hero { grid-template-rows: minmax(190px, 36vh) auto 1fr; padding-inline: 16px; }.cat-window { width: min(100%, 520px); }.welcome { margin-top: -20px; } .tags { inset: -26% -7% -12%; }.tag { padding: 5px 8px; font-size: .6rem; }.tag-1 { left: 0; }.tag-3 { left: -6%; }.tag-4 { right: -5%; }.tag-5, .tag-6 { top: 77%; }.tag-7, .tag-8 { top: 103%; }.tag-9 { left: 22%; }.tag-10 { right: 18%; }.home-menu { max-width: 360px; gap: 14px 24px; margin: 26px auto 0; }.explore { font-size: .65rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }

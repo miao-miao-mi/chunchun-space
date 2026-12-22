@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my works</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../背景/embed.css" />
+    <style>
+      .works-intro { position: relative; display: grid; min-height: 100svh; place-items: center; padding: clamp(28px, 5vw, 72px); background: transparent; }
+      .works-intro img { display: block; width: min(100%, 1120px); min-height: 0; height: auto; border: 1px solid rgba(161, 120, 128, .13); border-radius: 20px; object-fit: contain; box-shadow: 0 18px 40px rgba(94, 69, 75, .12); }
+      .works-intro a { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; color: #fff; background: transparent; text-decoration: none; }
+      .works-intro a span { margin-top: 4%; padding: 12px 24px; border-radius: 999px; background: #171515; box-shadow: 0 7px 14px rgba(0,0,0,.15); font: 600 clamp(.9rem, 1.5vw, 1.12rem) Arial, sans-serif; }
+      .powerpuff-art { position: relative; width: min(100%, 430px); margin: auto; }
+      .powerpuff-art img { display: block; width: 100%; height: auto; object-fit: contain; }
+      .powerpuff-art::after { position: absolute; top: 63%; left: 35%; width: 31%; height: 17%; background: #fff; content: ""; }
+    </style>
+  </head>
+  <body>
+    <iframe class="ocean" src="../背景/index.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+    <main>
+      <img class="works-whale" src="../背景/assets/floating-whale.png" alt="" aria-hidden="true" />
+      <section class="works-intro">
+        <img src="assets/works-intro.png" alt="my works 中间页" />
+        <a href="#design" aria-label="查看作品集"></a>
+      </section>
+      <section class="design-section" id="design">
+        <div class="design-copy">
+          <p>我的设计</p>
+          <h2>ideas<br />in motion</h2>
+          <div class="powerpuff-art"><img src="assets/powerpuff.png" alt="飞天小女警插画" /></div>
+        </div>
+        <div class="design-wall" id="design-wall" aria-label="十五个设计作品"></div>
+      </section>
+      <section class="photo-section" id="photography" aria-labelledby="photo-title">
+        <div class="photo-wall" id="photo-wall" aria-label="二十七张摄影作品照片墙"></div>
+        <header class="photo-title" id="photo-title">
+          <h2><span>像被收集的</span><span>小宇宙</span></h2>
+          <p>photography exhibition</p>
+        </header>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

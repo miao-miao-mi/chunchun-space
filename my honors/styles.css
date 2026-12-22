@@ -1,0 +1,33 @@
+:root { --ink: #403637; --muted: #8e7679; --pink: #dfb9c0; --line: rgba(157, 112, 121, .3); }
+* { box-sizing: border-box; }
+body { min-width: 320px; margin: 0; color: var(--ink); font-family: "Songti SC", STSong, SimSun, serif; }
+.ocean { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+main { position: relative; z-index: 1; min-height: 100svh; padding: clamp(72px, 9vw, 118px) clamp(18px, 4vw, 64px) 52px; overflow: hidden; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; width: min(1270px, 100%); margin: 0 auto; }
+.eyebrow { margin: 0 0 7px; color: #b17e88; font: .68rem/1.2 Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+h1 { margin: 0; font: 700 clamp(3.15rem, 8vw, 7.4rem)/.8 "Brush Script MT", "Segoe Print", cursive; letter-spacing: -.05em; }
+.heading-note { margin: 0 3vw 4px 0; color: var(--muted); font-size: .86rem; line-height: 1.6; text-align: right; }
+.honor-stage { position: relative; width: min(1370px, 100%); margin: clamp(58px, 9vw, 104px) auto 0; }
+.carousel-window { overflow: hidden; padding: 22px 6px 36px; }
+.honor-track { display: flex; gap: clamp(14px, 2vw, 26px); will-change: transform; }
+.honor-card { flex: 0 0 clamp(192px, 20vw, 260px); height: clamp(288px, 32vw, 360px); perspective: 1100px; }
+.card-turner { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 28px; cursor: pointer; background: transparent; font: inherit; perspective: inherit; }
+.card-inner { position: relative; display: block; width: 100%; height: 100%; border-radius: inherit; transform-style: preserve-3d; transition: transform .72s cubic-bezier(.2, .75, .2, 1); }
+.honor-card.is-flipped .card-inner { transform: rotateY(180deg); }
+.card-face { position: absolute; inset: 0; display: flex; overflow: hidden; border: 1px solid rgba(255, 255, 255, .85); border-radius: inherit; backface-visibility: hidden; box-shadow: 0 15px 32px rgba(103, 74, 78, .15); }
+.card-front { flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 16px 23px; background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(251, 238, 237, .86)); }
+.card-front::after { position: absolute; right: -35px; bottom: -38px; width: 118px; height: 118px; border: 1px dashed rgba(202, 145, 154, .42); border-radius: 50%; content: ""; }
+.card-front > img { position: relative; z-index: 1; width: 100%; height: 66%; object-fit: contain; filter: drop-shadow(0 10px 11px rgba(98, 71, 73, .13)); transform: translateY(-2px); transition: transform .35s ease; }
+.card-turner:hover .card-front > img, .card-turner:focus-visible .card-front > img { transform: translateY(-9px) rotate(-2deg); }
+.card-copy { position: relative; z-index: 1; display: grid; gap: 7px; width: 100%; }
+.card-copy strong { font-size: clamp(1rem, 1.4vw, 1.18rem); font-weight: 700; }
+.card-copy small { color: var(--muted); font-size: .74rem; letter-spacing: .07em; }
+.card-back { align-items: center; justify-content: center; padding: 14px; background: #fffdf9; transform: rotateY(180deg); }
+.card-back img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 10px rgba(92, 65, 67, .13)); }
+.card-back em { position: absolute; right: 12px; bottom: 10px; padding: 4px 7px; border-radius: 999px; color: #9b747a; background: rgba(255, 253, 249, .85); font: .58rem/1.1 "Songti SC", SimSun, serif; font-style: normal; }
+.carousel-button { position: absolute; z-index: 5; top: 48%; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; color: #805c62; background: rgba(255, 253, 249, .9); box-shadow: 0 7px 17px rgba(105, 72, 76, .12); font-size: 1.35rem; transform: translateY(-50%); transition: transform .2s ease, background .2s ease; }
+.carousel-button:hover, .carousel-button:focus-visible { background: #fff; transform: translateY(-50%) scale(1.08); outline: none; }
+.previous { left: -17px; }.next { right: -17px; }
+.hint { margin: 0; color: #a27b82; font-size: .72rem; letter-spacing: .1em; text-align: center; }
+@media (max-width: 700px) { .page-heading { align-items: flex-start; }.heading-note { display: none; }.honor-stage { margin-top: 52px; }.honor-card { flex-basis: min(70vw, 260px); height: 342px; }.previous { left: -11px; }.next { right: -11px; }.carousel-button { width: 39px; height: 39px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
